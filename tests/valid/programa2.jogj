@@ -1,0 +1,27 @@
+/* programa2.jogj
+   Lee un limite y muestra los primeros 10 numeros primos
+   que hay hasta ese limite. */
+function esPrimo(num) {
+  if (num < 2) { return false; }
+  let divisor = 2;
+  while (divisor * divisor <= num) {
+    if (num % divisor === 0) { return false; }
+    divisor++;
+  }
+  return true;
+}
+
+const limite = parseInt(prompt());
+let encontrados = 0;
+for (let i = 2; i <= limite; i++) {
+  if (!esPrimo(i)) { continue; }
+  console.log(i);
+  encontrados += 1;
+  if (encontrados >= 10) { break; }
+}
+if (limite < 2 || encontrados === 0) {
+  console.log('No hay primos');
+} else {
+  console.log('Primos encontrados:');
+  console.log(encontrados);
+}

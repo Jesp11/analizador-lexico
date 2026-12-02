@@ -1,0 +1,15 @@
+function sumaDigitos(x) {
+  if (x < 10) { return x; }
+  return x % 10 + sumaDigitos(Math.trunc(x / 10));
+}
+const n = parseInt(prompt()); // cantidad de numeros
+let total = 0;
+for (let i = 0; i < n; i++) {
+  total += sumaDigitos(parseInt(prompt()));
+}
+if (n > 0 && total % 2 === 0) {
+  console.log("La suma de digitos es par");
+} else if (n > 0) {
+  console.log("La suma de digitos es impar");
+} else { console.log("Sin datos"); }
+console.log(total);

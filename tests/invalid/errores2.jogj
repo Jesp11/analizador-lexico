@@ -1,0 +1,11 @@
+// errores2.jogj: numeros, cadenas y comentarios con errores
+let promedio = 8.5;
+let grande = 3000000000;
+if (promedio == 8) {
+  console.log("Aprobado");
+}
+console.log("Hola mundo);
+console.log('Calificación final');
+let ok = 1;
+/* este comentario nunca se cierra
+let z = 3;

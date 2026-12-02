@@ -1,0 +1,69 @@
+==================================================================
+  JOGJScript - Analizador Léxico
+  Archivo: tests/invalid/errores2.jogj
+==================================================================
+
+Lista de tokens:
+    1: (PALABRA_RESERVADA, "let")                     [2:1]
+    2: (IDENTIFICADOR, "promedio")                    [2:5]
+    3: (OPERADOR, "=")                                [2:14]
+    4: (DELIMITADOR, ";")                             [2:19]
+    5: (PALABRA_RESERVADA, "let")                     [3:1]
+    6: (IDENTIFICADOR, "grande")                      [3:5]
+    7: (OPERADOR, "=")                                [3:12]
+    8: (DELIMITADOR, ";")                             [3:24]
+    9: (PALABRA_RESERVADA, "if")                      [4:1]
+   10: (DELIMITADOR, "(")                             [4:4]
+   11: (IDENTIFICADOR, "promedio")                    [4:5]
+   12: (OPERADOR, "==")                               [4:14]
+   13: (NUMERO, "8")                                  [4:17]
+   14: (DELIMITADOR, ")")                             [4:18]
+   15: (DELIMITADOR, "{")                             [4:20]
+   16: (FUNCION_INTEGRADA, "console")                 [5:3]
+   17: (DELIMITADOR, ".")                             [5:10]
+   18: (IDENTIFICADOR, "log")                         [5:11]
+   19: (DELIMITADOR, "(")                             [5:14]
+   20: (CADENA, "Aprobado")                           [5:15]
+   21: (DELIMITADOR, ")")                             [5:25]
+   22: (DELIMITADOR, ";")                             [5:26]
+   23: (DELIMITADOR, "}")                             [6:1]
+   24: (FUNCION_INTEGRADA, "console")                 [7:1]
+   25: (DELIMITADOR, ".")                             [7:8]
+   26: (IDENTIFICADOR, "log")                         [7:9]
+   27: (DELIMITADOR, "(")                             [7:12]
+   28: (FUNCION_INTEGRADA, "console")                 [8:1]
+   29: (DELIMITADOR, ".")                             [8:8]
+   30: (IDENTIFICADOR, "log")                         [8:9]
+   31: (DELIMITADOR, "(")                             [8:12]
+   32: (CADENA, "Calificación final")                 [8:13]
+   33: (DELIMITADOR, ")")                             [8:33]
+   34: (DELIMITADOR, ";")                             [8:34]
+   35: (PALABRA_RESERVADA, "let")                     [9:1]
+   36: (IDENTIFICADOR, "ok")                          [9:5]
+   37: (OPERADOR, "=")                                [9:8]
+   38: (NUMERO, "1")                                  [9:10]
+   39: (DELIMITADOR, ";")                             [9:11]
+
+Lista de errores:
+  Línea 2, Columna 16: Número decimal '8.5' no soportado: JOGJScript solo maneja enteros.
+      2 | let promedio = 8.5;
+        |                ^^^
+  Línea 3, Columna 14: El entero 3000000000 excede el rango de 32 bits (máximo 2147483647).
+      3 | let grande = 3000000000;
+        |              ^^^^^^^^^^
+  Línea 7, Columna 13: Cadena sin cerrar: falta la comilla de cierre (") antes del final de la línea.
+      7 | console.log("Hola mundo);
+        |             ^^^^^^^^^^^^^
+  Línea 10, Columna 1: Comentario de bloque sin cerrar: falta '*/'.
+     10 | /* este comentario nunca se cierra
+        | ^^
+
+Advertencias:
+  Línea 4, Columna 14: '==' no está soportado en JOGJScript; usa '==='.
+      4 | if (promedio == 8) {
+        |              ^^
+  Línea 8, Columna 13: La cadena contiene 'ó'. Usa solo caracteres ASCII (sin acentos ni ñ): la consola de Windows con Irvine32 puede mostrarlos mal.
+      8 | console.log('Calificación final');
+        |             ^^^^^^^^^^^^^^^^^^^^
+
+Resumen: 39 tokens, 4 error(es), 2 advertencia(s).

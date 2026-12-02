@@ -1,0 +1,30 @@
+// programa3.jogj
+// Convierte una cantidad de segundos a horas, minutos y segundos,
+// y despues muestra una cuenta regresiva de 5 a 1.
+let segundos = parseInt(prompt());
+const horas = Math.trunc(segundos / 3600);
+segundos %= 3600;
+const minutos = Math.trunc(segundos / 60);
+segundos -= minutos * 60;
+
+console.log("Horas, minutos y segundos:");
+console.log(horas);
+console.log(minutos);
+console.log(segundos);
+
+let esHoraExacta = true;
+if (minutos !== 0 || segundos > 0) {
+  esHoraExacta = false;
+}
+if (esHoraExacta) {
+  console.log('Hora exacta');
+}
+
+let cuenta = 5;
+let producto = 1;
+while (cuenta > 0) {
+  console.log(cuenta);
+  producto *= cuenta;
+  cuenta--;
+}
+console.log(producto); // 5 x 4 x 3 x 2 x 1 = 120

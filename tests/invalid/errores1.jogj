@@ -1,0 +1,8 @@
+// errores1.jogj: identificadores invalidos y simbolos desconocidos
+let 123abc = 5;
+let @var = 10;
+let año = 2026;
+const precio# = 100;
+let total = 5 $ 3;
+let resto = 7 # 2;
+console.log(total ~ resto);
